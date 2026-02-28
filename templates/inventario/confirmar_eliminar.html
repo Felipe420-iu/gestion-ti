@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Eliminar Equipo &mdash; Ksaval IT Control{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Eliminar Equipo</h1>
+        <p class="page-subtitle">Esta acción no se puede deshacer</p>
+    </div>
+    <a href="{% url 'lista_equipos' %}" class="btn btn-secondary">&larr; Volver al listado</a>
+</div>
+
+<div class="card form-card confirm-card">
+    <div class="confirm-icon">&#9888;</div>
+    <p class="confirm-message">
+        ¿Estás seguro de que deseas eliminar el equipo <strong>{{ equipo.marca }} {{ equipo.modelo }}</strong>
+        con serial <strong class="mono">{{ equipo.serial }}</strong>?
+    </p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions" style="justify-content: center;">
+            <a href="{% url 'lista_equipos' %}" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

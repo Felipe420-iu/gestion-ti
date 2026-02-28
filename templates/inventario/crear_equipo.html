@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}{% if equipo %}Editar Equipo{% else %}Nuevo Equipo{% endif %} &mdash; Ksaval IT Control{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">{% if equipo %}Editar Equipo{% else %}Registrar Nuevo Equipo{% endif %}</h1>
+        <p class="page-subtitle">{% if equipo %}Modifica los datos del equipo <strong>{{ equipo.serial }}</strong>{% else %}Completa los campos para agregar un activo tecnológico{% endif %}</p>
+    </div>
+    <a href="{% url 'lista_equipos' %}" class="btn btn-secondary">&larr; Volver al listado</a>
+</div>
+
+<div class="card form-card">
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="{{ form.serial.id_for_label }}">{{ form.serial.label }}</label>
+                {{ form.serial }}
+                {% if form.serial.errors %}
+                    <span class="field-error">{{ form.serial.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.tipo.id_for_label }}">{{ form.tipo.label }}</label>
+                {{ form.tipo }}
+                {% if form.tipo.errors %}
+                    <span class="field-error">{{ form.tipo.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.marca.id_for_label }}">{{ form.marca.label }}</label>
+                {{ form.marca }}
+                {% if form.marca.errors %}
+                    <span class="field-error">{{ form.marca.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.modelo.id_for_label }}">{{ form.modelo.label }}</label>
+                {{ form.modelo }}
+                {% if form.modelo.errors %}
+                    <span class="field-error">{{ form.modelo.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.usuarioAsignado.id_for_label }}">{{ form.usuarioAsignado.label }}</label>
+                {{ form.usuarioAsignado }}
+                {% if form.usuarioAsignado.errors %}
+                    <span class="field-error">{{ form.usuarioAsignado.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.area.id_for_label }}">{{ form.area.label }}</label>
+                {{ form.area }}
+                {% if form.area.errors %}
+                    <span class="field-error">{{ form.area.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.fechaEntrega.id_for_label }}">{{ form.fechaEntrega.label }}</label>
+                {{ form.fechaEntrega }}
+                {% if form.fechaEntrega.errors %}
+                    <span class="field-error">{{ form.fechaEntrega.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.estado.id_for_label }}">{{ form.estado.label }}</label>
+                {{ form.estado }}
+                {% if form.estado.errors %}
+                    <span class="field-error">{{ form.estado.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <a href="{% url 'lista_equipos' %}" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-primary">
+                {% if equipo %}Guardar cambios{% else %}Registrar equipo{% endif %}
+            </button>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    const sel = document.querySelector('.estado-select');
+    if (!sel) return;
+
+    const clases = ['estado-ACTIVO', 'estado-INACTIVO', 'estado-MANTENIMIENTO', 'estado-DADO_DE_BAJA'];
+
+    function actualizar() {
+        clases.forEach(c => sel.classList.remove(c));
+        if (sel.value) sel.classList.add('estado-' + sel.value);
+    }
+
+    sel.addEventListener('change', actualizar);
+    actualizar();
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Inventario de Equipos &mdash; Ksaval IT Control{% endblock %}
+
+{% block content %}
+
+<!-- Dashboard -->
+<section class="dashboard">
+    <div class="stat-card stat-total">
+        <span class="stat-label">Total Equipos</span>
+        <span class="stat-value">{{ total }}</span>
+    </div>
+    <div class="stat-card stat-pc">
+        <span class="stat-label">PCs de Escritorio</span>
+        <span class="stat-value">{{ total_pc }}</span>
+    </div>
+    <div class="stat-card stat-portatil">
+        <span class="stat-label">Portátiles</span>
+        <span class="stat-value">{{ total_portatil }}</span>
+    </div>
+    <div class="stat-card stat-impresora">
+        <span class="stat-label">Impresoras</span>
+        <span class="stat-value">{{ total_impresora }}</span>
+    </div>
+</section>
+
+<!-- Page header -->
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Inventario Tecnológico</h1>
+        <p class="page-subtitle">Registro y control de activos de TI</p>
+    </div>
+    <a href="{% url 'crear_equipo' %}" class="btn btn-primary">+ Nuevo Equipo</a>
+</div>
+
+<!-- Table -->
+<div class="card">
+    {% if equipos %}
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Serial</th>
+                    <th>Marca / Modelo</th>
+                    <th>Tipo</th>
+                    <th>Usuario Asignado</th>
+                    <th>Área</th>
+                    <th>Fecha Entrega</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for equipo in equipos %}
+                <tr>
+                    <td class="mono">{{ equipo.serial }}</td>
+                    <td>
+                        <span class="device-marca">{{ equipo.marca }}</span>
+                        <span class="device-modelo">{{ equipo.modelo }}</span>
+                    </td>
+                    <td>
+                        <span class="badge badge-{{ equipo.tipo|lower }}">{{ equipo.get_tipo_display }}</span>
+                    </td>
+                    <td>{{ equipo.usuarioAsignado }}</td>
+                    <td>{{ equipo.area }}</td>
+                    <td>{{ equipo.fechaEntrega|date:"d/m/Y" }}</td>
+                    <td>
+                        <span class="estado-tag estado-{{ equipo.estado }}">{{ equipo.get_estado_display }}</span>
+                    </td>
+                    <td class="actions">
+                        <a href="{% url 'editar_equipo' equipo.pk %}" class="btn-action btn-edit" title="Editar">Editar</a>
+                        <form method="post" action="{% url 'eliminar_equipo' equipo.pk %}" style="display:inline;" onsubmit="return confirm('¿Seguro que deseas eliminar este equipo?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-action btn-delete" title="Eliminar">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p class="empty-icon">&#9700;</p>
+        <p class="empty-title">No hay equipos registrados</p>
+        <p class="empty-sub">Comienza agregando el primer activo tecnológico.</p>
+        <a href="{% url 'crear_equipo' %}" class="btn btn-primary">+ Registrar primer equipo</a>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
